@@ -4,6 +4,8 @@ import { ArrowLeft, Calendar, Clock, CalendarDays, ArrowUpRight } from 'lucide-r
 import { getEventById } from '../services/eventService'
 import Header from '../components/Header'
 import Footer from '../components/Footer'
+import FloatingMenu from '../components/FloatingMenu'
+import { formatDatePtBr, getDisplayWeekday } from '../lib/dateUtils'
 import BgEventos from '../../public/eventos.png'
 import './EventDetails.css'
 
@@ -60,6 +62,9 @@ function EventDetails() {
     )
   }
 
+  const formattedDate = formatDatePtBr(event.data_evento)
+  const displayWeekday = getDisplayWeekday(event.data_evento, event.dia_semana)
+
   return (
     <div className="event-details-page">
       <Header />
@@ -93,7 +98,7 @@ function EventDetails() {
                   </div>
                   <div className="info-text">
                     <span className="info-label">Data</span>
-                    <span className="info-value">{event.data_evento}</span>
+                    <span className="info-value">{formattedDate}</span>
                   </div>
                 </div>
 
@@ -113,7 +118,7 @@ function EventDetails() {
                   </div>
                   <div className="info-text">
                     <span className="info-label">Dia da Semana</span>
-                    <span className="info-value">{event.dia_semana}</span>
+                    <span className="info-value">{displayWeekday}</span>
                   </div>
                 </div>
               </div>
@@ -133,6 +138,7 @@ function EventDetails() {
       </main>
 
       <Footer />
+      <FloatingMenu />
     </div>
   )
 }

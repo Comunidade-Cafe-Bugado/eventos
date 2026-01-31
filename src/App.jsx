@@ -4,24 +4,12 @@ import { Calendar, Clock, CalendarDays, Search, Filter, Eye, EyeOff } from 'luci
 import { getEvents } from './services/eventService'
 import Header from './components/Header'
 import Footer from './components/Footer'
+import FloatingMenu from './components/FloatingMenu'
+import { formatDatePtBr, getDisplayWeekday, parseEventDate } from './lib/dateUtils'
 import './App.css'
 import BgEventos from '../public/eventos.png'
 
 const PERIODOS = ['Todos', 'Matinal', 'Diurno', 'Vespertino', 'Noturno']
-
-// Funcao para converter data no formato DD/MM/YYYY para objeto Date
-function parseEventDate(dateStr) {
-  if (!dateStr) {
-    return new Date(0)
-  }
-  const parts = dateStr.split('/')
-  if (parts.length === 3) {
-    // Formato DD/MM/YYYY
-    return new Date(parts[2], parts[1] - 1, parts[0])
-  }
-  // Tenta parse direto se estiver em outro formato
-  return new Date(dateStr)
-}
 
 function App() {
   const [agenda, setAgenda] = useState([])
@@ -184,54 +172,59 @@ function App() {
           ) : (
             <div className="eventos-grid">
               {filteredEvents.length > 0 ? (
-                filteredEvents.map((item, index) => (
-                  <div
-                    key={item.id || index}
-                    className="evento-card"
-                    style={{ animationDelay: `${index * 0.1}s`, cursor: 'pointer' }}
-                    onClick={() => navigate(`/eventos/${item.id}`)}
-                  >
-                    <div className="card-image">
-                      <img src={item.imagem || BgEventos} alt={item.nome} />
-                      <div className="card-badge">{item.periodo}</div>
-                    </div>
-                    <div className="card-content">
-                      <h3>{item.nome}</h3>
-                      {item.descricao && <p className="event-description">{item.descricao}</p>}
-                      <div className="event-info">
-                        <div className="info-item">
-                          <span className="icon">
-                            <Calendar size={16} />
-                          </span>
-                          <span>{item.data_evento}</span>
+                filteredEvents.map((item, index) => {
+                  const formattedDate = formatDatePtBr(item.data_evento)
+                  const displayWeekday = getDisplayWeekday(item.data_evento, item.dia_semana)
+
+                  return (
+                    <div
+                      key={item.id || index}
+                      className="evento-card"
+                      style={{ animationDelay: `${index * 0.1}s`, cursor: 'pointer' }}
+                      onClick={() => navigate(`/eventos/${item.id}`)}
+                    >
+                      <div className="card-image">
+                        <img src={item.imagem || BgEventos} alt={item.nome} />
+                        <div className="card-badge">{item.periodo}</div>
+                      </div>
+                      <div className="card-content">
+                        <h3>{item.nome}</h3>
+                        {item.descricao && <p className="event-description">{item.descricao}</p>}
+                        <div className="event-info">
+                          <div className="info-item">
+                            <span className="icon">
+                              <Calendar size={16} />
+                            </span>
+                            <span>{formattedDate}</span>
+                          </div>
+                          <div className="info-item">
+                            <span className="icon">
+                              <Clock size={16} />
+                            </span>
+                            <span>{item.horario}</span>
+                          </div>
+                          <div className="info-item">
+                            <span className="icon">
+                              <CalendarDays size={16} />
+                            </span>
+                            <span>{displayWeekday}</span>
+                          </div>
                         </div>
-                        <div className="info-item">
-                          <span className="icon">
-                            <Clock size={16} />
-                          </span>
-                          <span>{item.horario}</span>
-                        </div>
-                        <div className="info-item">
-                          <span className="icon">
-                            <CalendarDays size={16} />
-                          </span>
-                          <span>{item.dia_semana}</span>
+                        <div className="event-link-wrapper">
+                          <button
+                            className="event-link"
+                            onClick={(e) => {
+                              e.stopPropagation()
+                              navigate(`/eventos/${item.id}`)
+                            }}
+                          >
+                            Saber mais sobre o evento
+                          </button>
                         </div>
                       </div>
-                      <div className="event-link-wrapper">
-                        <button
-                          className="event-link"
-                          onClick={(e) => {
-                            e.stopPropagation()
-                            navigate(`/eventos/${item.id}`)
-                          }}
-                        >
-                          Saber mais sobre o evento
-                        </button>
-                      </div>
                     </div>
-                  </div>
-                ))
+                  )
+                })
               ) : (
                 <div className="no-events">
                   <div className="empty-icon">
@@ -253,6 +246,7 @@ function App() {
       </main>
 
       <Footer />
+      <FloatingMenu />
     </div>
   )
 }

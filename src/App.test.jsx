@@ -1,17 +1,5 @@
 import { describe, it, expect, beforeEach } from 'vitest'
-
-// Funcao para converter data no formato DD/MM/YYYY para objeto Date
-// (copia da funcao em App.jsx para teste isolado)
-function parseEventDate(dateStr) {
-  if (!dateStr) {
-    return new Date(0)
-  }
-  const parts = dateStr.split('/')
-  if (parts.length === 3) {
-    return new Date(parts[2], parts[1] - 1, parts[0])
-  }
-  return new Date(dateStr)
-}
+import { parseEventDate } from './lib/dateUtils'
 
 // Funcao de ordenacao extraida do App.jsx
 function sortEvents(events, today) {

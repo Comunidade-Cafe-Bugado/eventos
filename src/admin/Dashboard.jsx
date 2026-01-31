@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect, useRef, useCallback } from 'react'
 import { useNavigate } from 'react-router-dom'
 import {
   LayoutDashboard,
@@ -32,6 +32,7 @@ import {
   getEventStats,
   uploadEventImage,
 } from '../services/eventService'
+import { formatDatePtBr, formatDateToIso, getDisplayWeekday } from '../lib/dateUtils'
 import './Admin.css'
 import BgEventos from '../../public/eventos.png'
 
@@ -60,6 +61,25 @@ function Dashboard() {
     formState: { errors },
   } = useForm()
 
+  const showNotification = useCallback((message, type = 'success') => {
+    setNotification({ message, type })
+    setTimeout(() => setNotification(null), 3000)
+  }, [])
+
+  const loadEvents = useCallback(async () => {
+    try {
+      setLoading(true)
+      const [eventsData, statsData] = await Promise.all([getEvents(), getEventStats()])
+      setEventos(eventsData)
+      setStats(statsData)
+    } catch (error) {
+      console.error('Erro ao carregar eventos:', error)
+      showNotification('Erro ao carregar eventos', 'error')
+    } finally {
+      setLoading(false)
+    }
+  }, [showNotification])
+
   useEffect(() => {
     async function init() {
       const session = await getSession()
@@ -83,21 +103,7 @@ function Dashboard() {
     }
 
     init()
-  }, [navigate])
-
-  const loadEvents = async () => {
-    try {
-      setLoading(true)
-      const [eventsData, statsData] = await Promise.all([getEvents(), getEventStats()])
-      setEventos(eventsData)
-      setStats(statsData)
-    } catch (error) {
-      console.error('Erro ao carregar eventos:', error)
-      showNotification('Erro ao carregar eventos', 'error')
-    } finally {
-      setLoading(false)
-    }
-  }
+  }, [loadEvents, navigate])
 
   const toggleTheme = () => {
     const newTheme = !isDarkMode
@@ -122,11 +128,6 @@ function Dashboard() {
     }
   }
 
-  const showNotification = (message, type = 'success') => {
-    setNotification({ message, type })
-    setTimeout(() => setNotification(null), 3000)
-  }
-
   const openCreateModal = () => {
     setEditingEvent(null)
     setImageFile(null)
@@ -148,11 +149,13 @@ function Dashboard() {
     setEditingEvent(evento)
     setImageFile(null)
     setImagePreview(evento.imagem || null)
+    const formattedDate = formatDatePtBr(evento.data_evento) || evento.data_evento || ''
+    const normalizedWeekday = getDisplayWeekday(evento.data_evento, evento.dia_semana)
     setValue('nome', evento.nome)
     setValue('descricao', evento.descricao || '')
-    setValue('data_evento', evento.data_evento)
+    setValue('data_evento', formattedDate)
     setValue('horario', evento.horario)
-    setValue('dia_semana', evento.dia_semana)
+    setValue('dia_semana', normalizedWeekday)
     setValue('periodo', evento.periodo)
     setValue('link', evento.link)
     setValue('imagem', evento.imagem || '')
@@ -196,6 +199,23 @@ function Dashboard() {
     }
   }
 
+  const handleDateChange = useCallback(
+    (event) => {
+      const nextDate = event.target.value
+
+      if (!nextDate) {
+        setValue('dia_semana', '', { shouldValidate: true, shouldDirty: true })
+        return
+      }
+
+      const computedWeekday = getDisplayWeekday(nextDate, '')
+      if (computedWeekday) {
+        setValue('dia_semana', computedWeekday, { shouldValidate: true, shouldDirty: true })
+      }
+    },
+    [setValue]
+  )
+
   const onSubmit = async (data) => {
     setIsSubmitting(true)
     try {
@@ -216,12 +236,16 @@ function Dashboard() {
         setIsUploading(false)
       }
 
+      const normalizedDate = formatDateToIso(data.data_evento) || data.data_evento
+      const normalizedWeekday =
+        getDisplayWeekday(normalizedDate, data.dia_semana) || data.dia_semana
+
       const eventData = {
         nome: data.nome,
         descricao: data.descricao || null,
-        data_evento: data.data_evento,
+        data_evento: normalizedDate,
         horario: data.horario,
-        dia_semana: data.dia_semana,
+        dia_semana: normalizedWeekday,
         periodo: data.periodo,
         link: data.link,
         imagem: imageUrl,
@@ -400,7 +424,7 @@ function Dashboard() {
                             <span className="event-desc-preview">{evento.descricao}</span>
                           )}
                         </td>
-                        <td>{evento.data_evento}</td>
+                        <td>{formatDatePtBr(evento.data_evento)}</td>
                         <td>{evento.horario}</td>
                         <td>
                           <span className={`badge badge-${evento.periodo?.toLowerCase()}`}>
@@ -492,7 +516,10 @@ function Dashboard() {
                   <input
                     type="text"
                     placeholder="Ex: 15/02/2025"
-                    {...register('data_evento', { required: 'Data é obrigatória' })}
+                    {...register('data_evento', {
+                      required: 'Data é obrigatória',
+                      onChange: handleDateChange,
+                    })}
                   />
                   {errors.data_evento && (
                     <span className="field-error">{errors.data_evento.message}</span>
