@@ -26,7 +26,7 @@ const event = {
   slug: 'evento-publicado',
   nome: 'Evento Publicado',
   descricao: 'Um evento publicado real',
-  data_evento: '20/12/2026',
+  data_evento: '20/12/2099',
   horario: '19:00',
   dia_semana: 'Sexta-feira',
   periodo: 'Noturno',
