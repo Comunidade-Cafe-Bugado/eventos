@@ -146,8 +146,8 @@ git status
 #    <<<<<<< HEAD
 #    (seu codigo)
 #    =======
-#    (codigo da developer)
-#    >>>>>>> developer
+#    (codigo da develop)
+#    >>>>>>> develop
 
 # 3. Resolva manualmente: escolha qual codigo manter
 #    e remova os marcadores (<<<<, ====, >>>>)
@@ -174,8 +174,8 @@ git status
 ### Branch local desatualizada
 
 ```bash
-git checkout developer
-git pull origin developer
+git checkout develop
+git pull origin develop
 ```
 
 ---
@@ -223,25 +223,25 @@ Clique em **"Details"** ao lado do check que falhou no PR para ver o log complet
 
 **Erros comuns:**
 
-| Erro no CI            | Solucao                              |
-| --------------------- | ------------------------------------ |
-| Lint failed           | `pnpm lint:fix && pnpm format`       |
-| Tests failed          | `pnpm test:run` e corrija            |
-| Build failed          | `pnpm build` e corrija               |
-| Branch origin invalid | Verifique se o PR e para `developer` |
+| Erro no CI   | Solucao                                                                      |
+| ------------ | ---------------------------------------------------------------------------- |
+| Lint failed  | `pnpm lint:fix && pnpm format`                                               |
+| Tests failed | `pnpm test:run` e corrija                                                    |
+| Build failed | `pnpm build` e corrija                                                       |
+| Origem do PR | A `main` só recebe PRs da `develop`. Mude o destino do seu PR para `develop` |
 
 ### PR nao pode ser mergeado
 
 Verifique:
 
 1. CI esta verde (todos os checks passaram)?
-2. Tem aprovacoes suficientes? (1 para developer, 2 para main)
+2. Tem aprovacoes suficientes? (1 para develop, 2 para main)
 3. Nao ha conversas nao resolvidas?
 4. A branch esta atualizada com a base?
 
 ```bash
 # Atualizar branch com a base
-git pull origin developer --rebase
+git pull origin develop --rebase
 git push --force-with-lease
 ```
 
@@ -272,8 +272,8 @@ git reset --soft HEAD~1
 # Ver historico de commits da branch
 git log --oneline -20
 
-# Ver diferenca entre sua branch e developer
-git diff developer
+# Ver diferenca entre sua branch e develop
+git diff develop
 
 # Verificar status dos arquivos
 git status

@@ -46,14 +46,14 @@ corepack prepare pnpm@latest --activate
 ## Passo 1 - Clonar o Repositorio
 
 ```bash
-git clone https://github.com/cafebugado/eventos.git
+git clone https://github.com/Comunidade-Cafe-Bugado/eventos.git
 cd eventos
 ```
 
 > Se voce usa SSH em vez de HTTPS:
 >
 > ```bash
-> git clone git@github.com:cafebugado/eventos.git
+> git clone git@github.com:Comunidade-Cafe-Bugado/eventos.git
 > ```
 
 ---

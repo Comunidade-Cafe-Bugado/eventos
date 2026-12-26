@@ -125,26 +125,26 @@ Este projeto segue um fluxo de branches rigoroso para garantir qualidade e revis
 
 ```
 feature/* ──┐
-fix/*     ──┼──► developer ──► main (produção)
+fix/*     ──┼──► develop ────► main (produção)
 hotfix/*  ──┘
               (1 aprovação)    (2 aprovações)
 ```
 
 ### Regras Importantes
 
-| Branch      | Pode receber PR de               | Aprovações necessárias |
-| ----------- | -------------------------------- | ---------------------- |
-| `developer` | `feature/*`, `fix/*`, `hotfix/*` | 1 aprovação            |
-| `main`      | **Apenas** `developer`           | 2 aprovações           |
+| Branch    | Pode receber PR de               | Aprovações necessárias |
+| --------- | -------------------------------- | ---------------------- |
+| `develop` | `feature/*`, `fix/*`, `hotfix/*` | 1 aprovação            |
+| `main`    | **Apenas** `develop`             | 2 aprovações           |
 
 ### Passo a Passo
 
-1. **Crie uma branch** a partir de `developer`:
+1. **Crie uma branch** a partir de `develop`:
 
    ```bash
-   # Atualize a developer primeiro
-   git checkout developer
-   git pull origin developer
+   # Atualize a develop primeiro
+   git checkout develop
+   git pull origin develop
 
    # Crie sua branch de feature
    git checkout -b feature/nome-da-feature
@@ -156,10 +156,10 @@ hotfix/*  ──┘
    git commit -m "feat(escopo): descrição clara"
    ```
 
-3. **Mantenha atualizado** com a developer:
+3. **Mantenha atualizado** com a develop:
 
    ```bash
-   git pull origin developer --rebase
+   git pull origin develop --rebase
    ```
 
 4. **Envie sua branch** para o repositório:
@@ -168,14 +168,14 @@ hotfix/*  ──┘
    git push -u origin feature/nome-da-feature
    ```
 
-5. **Abra um Pull Request** para `developer`:
+5. **Abra um Pull Request** para `develop`:
    - Descreva as mudanças claramente
    - Aguarde o CI passar (lint, testes, build)
    - Solicite revisão de **1 pessoa**
    - Após aprovação, faça o merge
 
-6. **Para enviar para produção** (developer → main):
-   - Abra um PR de `developer` para `main`
+6. **Para enviar para produção** (develop → main):
+   - Abra um PR de `develop` para `main`
    - Aguarde o CI passar
    - Solicite revisão de **2 pessoas**
    - Após 2 aprovações, faça o merge
@@ -207,7 +207,7 @@ hotfix/corrigir-crash-producao
 ### O que NÃO fazer
 
 - ❌ Push direto na `main`
-- ❌ Push direto na `developer`
+- ❌ Push direto na `develop`
 - ❌ PR de feature diretamente para `main`
 - ❌ Merge sem aprovações necessárias
 - ❌ Merge com CI falhando
