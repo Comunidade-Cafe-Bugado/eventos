@@ -1,81 +1,74 @@
 # Eventos Café Bugado
 
-Plataforma da Comunidade Café Bugado para descobrir e participar dos melhores eventos de tecnologia.
+[![CI](https://github.com/Comunidade-Cafe-Bugado/eventos/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Comunidade-Cafe-Bugado/eventos/actions/workflows/ci.yml)
+[![Licença: MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-blue.svg)](LICENSE)
 
-**Site:** [cafebugado.com.br](https://cafebugado.com.br)
+Agenda da Comunidade Café Bugado para descobrir eventos de tecnologia: meetups, workshops, hackathons e conferências.
 
-## Stack
+**Acesse: [eventos.cafebugado.com.br](https://eventos.cafebugado.com.br)**
 
-- **Framework:** Next.js 16 (App Router, Server Components)
-- **UI:** MUI (Material UI) + Emotion
-- **Estado global:** Zustand
-- **Backend:** integração com a API dedicada (FastAPI) removida — em processo de troca de API, ver [SPRINT.md](SPRINT.md)
-- **Erros:** Sentry (`@sentry/nextjs`)
-- **Analytics:** Vercel Analytics + Speed Insights + Web Vitals
-- **Testes:** Vitest + Testing Library + MSW + Playwright (E2E) + Storybook
-- **CI/CD:** GitHub Actions (ci, pr-developer, pr-main, release, codeql, pr-labeler)
-- **Deploy:** Vercel (produção automática no push em `main`)
+![Página inicial do site de eventos da Café Bugado](docs/images/eventos.png)
 
-Não existe painel administrativo — foi uma decisão de negócio definitiva. Gerenciar eventos/tags/contribuintes/galeria é feito direto no backend dedicado (repositório separado); este app só lê dados públicos via GET.
+## Funcionalidades
 
-## Rodando localmente
+- Busca e filtros por tag, local e data
+- Visualização em grade, compacta e em calendário
+- Favoritos salvos no navegador
+- Exportação para a agenda e compartilhamento
+- Galeria de fotos da comunidade
+- Instalação como aplicativo e temas claro e escuro
+
+## Tecnologias
+
+Next.js 16, React 19, MUI, Zustand, Sentry, Vitest, Playwright e Storybook.
+
+Os dados vêm de uma [API pública, somente leitura](https://v3.api.eventoscafebugado.cafebugado.com.br/docs). Este projeto não tem painel administrativo.
+
+## Como rodar
+
+Você precisa do [Node.js](https://nodejs.org/) 22 e do [pnpm](https://pnpm.io/installation) 10 ou superior.
 
 ```bash
-git clone https://github.com/cafebugado/eventos.git
+git clone https://github.com/Comunidade-Cafe-Bugado/eventos.git
 cd eventos
 pnpm install
-cp .env.example .env.local
-pnpm dev                      # http://localhost:3000
+pnpm dev
 ```
+
+Abra http://localhost:3000. As variáveis de ambiente são opcionais e estão descritas no [`.env.example`](.env.example).
 
 ## Scripts
 
-| Script                               | Descrição                           |
-| ------------------------------------ | ----------------------------------- |
-| `pnpm dev`                           | Servidor de desenvolvimento         |
-| `pnpm build`                         | Build de produção                   |
-| `pnpm start`                         | Roda o build de produção localmente |
-| `pnpm lint` / `lint:fix`             | ESLint                              |
-| `pnpm format` / `format:check`       | Prettier                            |
-| `pnpm test` / `test:run`             | Vitest (watch / single run)         |
-| `pnpm test:coverage`                 | Vitest com cobertura                |
-| `pnpm test:e2e`                      | Playwright (Chromium)               |
-| `pnpm storybook` / `build-storybook` | Storybook                           |
+| Comando              | O que faz                                 |
+| -------------------- | ----------------------------------------- |
+| `pnpm dev`           | Inicia o servidor de desenvolvimento      |
+| `pnpm build`         | Gera a versão de produção                 |
+| `pnpm start`         | Abre localmente a versão gerada           |
+| `pnpm lint`          | Verifica o código com o ESLint            |
+| `pnpm format`        | Formata o código com o Prettier           |
+| `pnpm test:run`      | Roda os testes unitários e de componentes |
+| `pnpm test:coverage` | Roda os testes com relatório de cobertura |
+| `pnpm test:e2e`      | Roda os testes de ponta a ponta           |
+| `pnpm storybook`     | Abre o catálogo de componentes            |
 
-## Variáveis de ambiente
+## Documentação
 
-Ver [`.env.example`](.env.example). Todas são opcionais (têm default): `NEXT_PUBLIC_SITE_URL` e `NEXT_PUBLIC_SENTRY_DSN`.
+A [wiki](https://github.com/Comunidade-Cafe-Bugado/eventos/wiki) tem o guia do site, a arquitetura, as integrações, o processo de publicação e as limitações conhecidas.
 
-## Padrões do projeto
+## Contribuição
 
-- Código do app em `src/` (convenção do Next.js); `public/`, `e2e/` e `docs/` ficam na raiz.
-- Integração com a API dedicada removida (em processo de troca de backend, ver [SPRINT.md](SPRINT.md)) — páginas em `src/app/**/page.jsx` renderizam estado vazio/erro até a nova API ser plugada.
-- Modais usam `src/components/Modal/`.
+Para participar, chame um dos [líderes do projeto](https://github.com/Comunidade-Cafe-Bugado/.github/blob/main/CONTRIBUTING.md#líderes). Depois, crie sua branch a partir da `develop` e abra o pull request para ela. O passo a passo está no [guia de contribuição](https://github.com/Comunidade-Cafe-Bugado/.github/blob/main/CONTRIBUTING.md).
 
-Ver [CLAUDE.md](CLAUDE.md) para o guia completo de convenções.
-
-## Contribuindo
-
-1. Crie uma branch a partir de `developer` (`feature/*`, `fix/*` ou `hotfix/*`)
-2. Faça commits seguindo [Conventional Commits](https://www.conventionalcommits.org/)
-3. Abra um Pull Request para `developer` (nunca direto para `main`)
-
-Guia completo em [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md).
-
-## Documentação adicional
-
-- [CHANGELOG.md](CHANGELOG.md) — histórico de versões
-- [docs/SETUP_INICIAL.md](docs/SETUP_INICIAL.md) — montagem do ambiente (primeira vez)
-- [docs/FLUXO_DE_TRABALHO.md](docs/FLUXO_DE_TRABALHO.md) — fluxo de trabalho diário (Git, commits, PRs)
-- [docs/OPERATIONS.md](docs/OPERATIONS.md) — runbook de deploy/rollback/monitoramento
-- [docs/BRANCH_PROTECTION.md](docs/BRANCH_PROTECTION.md) — regras de proteção de branches
-- [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md) — solução de problemas comuns
-
-## Deploy
-
-Deploy automático via Vercel no push em `main` (Root Directory do projeto = raiz do repositório).
+Encontrou um problema? Quem é do time pode abrir uma [issue](https://github.com/Comunidade-Cafe-Bugado/eventos/issues). Para falhas de segurança, use o [relato privado](https://github.com/Comunidade-Cafe-Bugado/eventos/security/advisories/new).
 
 ## Autores
 
-- **Dario Reis** — [@darioreisjr](https://github.com/darioreisjr)
-- **Julia Krisnarane** — [@krisnarane](https://github.com/krisnarane)
+- Dario Reis ([@darioreisjr](https://github.com/darioreisjr))
+- Julia Krisnarane ([@krisnarane](https://github.com/krisnarane))
+- Bruna Prado ([@brulprado](https://github.com/brulprado))
+
+Veja também [todas as pessoas que contribuíram](https://github.com/Comunidade-Cafe-Bugado/eventos/graphs/contributors).
+
+## Licença
+
+Distribuído sob a licença [MIT](LICENSE). Feito pela [Comunidade Café Bugado](https://cafebugado.com.br).

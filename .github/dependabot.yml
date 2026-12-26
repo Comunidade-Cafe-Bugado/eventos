@@ -10,7 +10,7 @@ updates:
       interval: 'weekly'
       day: 'monday'
     open-pull-requests-limit: 10
-    target-branch: 'developer'
+    target-branch: 'develop'
     labels:
       - 'dependencies'
       - 'security'
@@ -26,7 +26,7 @@ updates:
       interval: 'weekly'
       day: 'monday'
     open-pull-requests-limit: 5
-    target-branch: 'developer'
+    target-branch: 'develop'
     labels:
       - 'ci'
       - 'dependencies'

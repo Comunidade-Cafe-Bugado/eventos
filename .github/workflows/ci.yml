@@ -1,20 +1,19 @@
 # CI Pipeline - Lint, Testes e Segurança
-# Este workflow executa em todas as branches para garantir qualidade e segurança do código
+# Roda em todo PR e nos pushes para main e develop
 
 name: CI
 
 on:
-  push:
-    branches:
-      - main
-      - developer
-      - 'feature/**'
-      - 'fix/**'
-      - 'hotfix/**'
   pull_request:
-    branches:
-      - main
-      - developer
+  push:
+    branches: [main, develop]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
 
 env:
   NODE_VERSION: '22'
