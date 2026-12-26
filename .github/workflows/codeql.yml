@@ -5,13 +5,8 @@ name: CodeQL
 
 on:
   push:
-    branches:
-      - main
-      - developer
+    branches: [main, develop]
   pull_request:
-    branches:
-      - main
-      - developer
   schedule:
     # Roda toda segunda-feira às 07:00 UTC para pegar novas regras do CodeQL
     - cron: '0 7 * * 1'

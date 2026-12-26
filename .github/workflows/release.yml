@@ -1,9 +1,7 @@
 # Workflow de Release Automático
-# Dispara a cada push em main (merge de PR developer→main)
+# Dispara a cada push em main (merge de PR develop→main)
 # - Calcula a nova versão semver via Conventional Commits
 # - Cria Git tag e GitHub Release com changelog
-# - Atualiza package.json com commit direto na branch developer
-#   (evita push direto em main que é protegida por branch ruleset)
 
 name: Release Automático
 
@@ -14,7 +12,6 @@ on:
 
 permissions:
   contents: write
-  pull-requests: write
 
 jobs:
   release:
@@ -149,49 +146,14 @@ jobs:
               prerelease: false
             });
 
-      - name: Instalar pnpm
-        uses: pnpm/action-setup@v4
-        with:
-          version: '10'
-
-      - name: Configurar Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-
-      - name: Atualizar package.json via PR na branch developer
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          # developer tem branch ruleset que exige PR — criamos uma branch temporária,
-          # commitamos o bump de versão e abrimos PR automático para developer.
-          BUMP_BRANCH="chore/release-v${{ steps.versioning.outputs.new_version }}"
-
-          git fetch origin developer
-          git checkout -b "$BUMP_BRANCH" origin/developer
-
-          npm version ${{ steps.versioning.outputs.new_version }} --no-git-tag-version
-
-          git add package.json
-          git commit -m "chore(release): v${{ steps.versioning.outputs.new_version }} [skip ci]"
-          git push origin "$BUMP_BRANCH"
-
-          gh pr create \
-            --base developer \
-            --head "$BUMP_BRANCH" \
-            --title "chore(release): bump version to v${{ steps.versioning.outputs.new_version }}" \
-            --body "Bump automático do \`package.json\` após release \`v${{ steps.versioning.outputs.new_version }}\` publicado em main." \
-            --label "release" || true
-
       - name: Resumo do Release
         run: |
-          echo "## Release v${{ steps.versioning.outputs.new_version }} publicado!" >> $GITHUB_STEP_SUMMARY
+          echo "## Release v${{ steps.versioning.outputs.new_version }} publicado" >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
           echo "| Campo | Valor |" >> $GITHUB_STEP_SUMMARY
           echo "|-------|-------|" >> $GITHUB_STEP_SUMMARY
           echo "| Versão anterior | \`${{ steps.versioning.outputs.last_tag }}\` |" >> $GITHUB_STEP_SUMMARY
           echo "| Nova versão | \`v${{ steps.versioning.outputs.new_version }}\` |" >> $GITHUB_STEP_SUMMARY
           echo "| Tipo de bump | \`${{ steps.versioning.outputs.bump }}\` |" >> $GITHUB_STEP_SUMMARY
-          echo "| Git tag | ✅ Criada |" >> $GITHUB_STEP_SUMMARY
-          echo "| GitHub Release | ✅ Publicado |" >> $GITHUB_STEP_SUMMARY
-          echo "| package.json em developer | ✅ PR criado |" >> $GITHUB_STEP_SUMMARY
+          echo "| Git tag | Criada |" >> $GITHUB_STEP_SUMMARY
+          echo "| GitHub Release | Publicado |" >> $GITHUB_STEP_SUMMARY

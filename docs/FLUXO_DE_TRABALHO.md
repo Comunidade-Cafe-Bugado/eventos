@@ -8,28 +8,28 @@ Guia para trabalhar no projeto **Eventos - Comunidade Cafe Bugado**. Siga este p
 
 ```
 feature/* ───┐
-fix/*     ───┼──► developer ──► main (producao)
+fix/*     ───┼──► develop ────► main (producao)
 hotfix/*  ───┘
                (1 aprovacao)    (2 aprovacoes)
 ```
 
-- **Voce nunca faz push direto em `main` ou `developer`**
+- **Voce nunca faz push direto em `main` ou `develop`**
 - Sempre trabalha em uma branch separada
-- Abre Pull Request (PR) para `developer`
-- Depois de acumuladas features, `developer` vai para `main`
+- Abre Pull Request (PR) para `develop`
+- Depois de acumuladas features, `develop` vai para `main`
 
 ---
 
-## Passo 1 - Atualizar a Branch developer
+## Passo 1 - Atualizar a Branch develop
 
-Antes de comecar qualquer trabalho, sincronize sua branch `developer` local:
+Antes de comecar qualquer trabalho, sincronize sua branch `develop` local:
 
 ```bash
-# Mude para a branch developer
-git checkout developer
+# Mude para a branch develop
+git checkout develop
 
 # Baixe as atualizacoes do repositorio remoto
-git pull origin developer
+git pull origin develop
 ```
 
 ---
@@ -47,7 +47,7 @@ git pull origin developer
 ### Criando a branch
 
 ```bash
-# A partir da developer atualizada, crie sua branch
+# A partir da develop atualizada, crie sua branch
 git checkout -b feature/nome-descritivo-da-tarefa
 ```
 
@@ -171,11 +171,11 @@ git commit -m "feat(eventos): adiciona filtro por cidade"
 
 ## Passo 5 - Manter sua Branch Atualizada
 
-Se outras pessoas fizeram merges na `developer` enquanto voce trabalhava, atualize sua branch:
+Se outras pessoas fizeram merges na `develop` enquanto voce trabalhava, atualize sua branch:
 
 ```bash
-# Baixe as atualizacoes da developer
-git pull origin developer --rebase
+# Baixe as atualizacoes da develop
+git pull origin develop --rebase
 ```
 
 > O `--rebase` coloca seus commits por cima dos novos, mantendo o historico limpo.
@@ -215,7 +215,7 @@ git push
 2. Voce vera um banner amarelo: **"feature/nome-da-tarefa had recent pushes"**
 3. Clique em **"Compare & pull request"**
 4. Configure:
-   - **Base**: `developer` (NUNCA `main` direto!)
+   - **Base**: `develop` (NUNCA `main` direto!)
    - **Compare**: `feature/nome-da-tarefa`
 5. Preencha:
    - **Titulo**: Descricao clara e curta da mudanca
@@ -226,7 +226,7 @@ git push
 
 ```bash
 # Se tiver o gh instalado
-gh pr create --base developer --title "feat: adiciona filtro por cidade" --body "Descricao do que foi feito"
+gh pr create --base develop --title "feat: adiciona filtro por cidade" --body "Descricao do que foi feito"
 ```
 
 ### 7.3 Modelo de descricao do PR
@@ -255,7 +255,7 @@ gh pr create --base developer --title "feat: adiciona filtro por cidade" --body 
 Apos abrir o PR, automaticamente:
 
 1. **CI roda**: lint, testes, build
-2. **Revisor analisa**: 1 aprovacao necessaria para `developer`
+2. **Revisor analisa**: 1 aprovacao necessaria para `develop`
 
 ### Se o CI falhar
 
@@ -290,11 +290,11 @@ Apos aprovacao e CI verde:
 ### Limpeza local
 
 ```bash
-# Volte para a developer
-git checkout developer
+# Volte para a develop
+git checkout develop
 
 # Atualize com o merge que acabou de ser feito
-git pull origin developer
+git pull origin develop
 
 # Delete a branch local que ja foi mergeada
 git branch -d feature/nome-da-tarefa
@@ -307,9 +307,9 @@ git branch -d feature/nome-da-tarefa
 Use este checklist como referencia rapida toda vez que for trabalhar:
 
 ```bash
-# 1. Atualizar developer
-git checkout developer
-git pull origin developer
+# 1. Atualizar develop
+git checkout develop
+git pull origin develop
 
 # 2. Criar branch
 git checkout -b feature/minha-tarefa
@@ -326,19 +326,19 @@ pnpm test:run
 git add arquivos-modificados
 git commit -m "feat(escopo): descricao"
 
-# 6. Atualizar com developer (se necessario)
-git pull origin developer --rebase
+# 6. Atualizar com develop (se necessario)
+git pull origin develop --rebase
 
 # 7. Push
 git push -u origin feature/minha-tarefa
 
-# 8. Abrir PR para developer no GitHub
+# 8. Abrir PR para develop no GitHub
 
 # 9. Aguardar CI + Aprovacao
 
 # 10. Merge + Limpeza
-git checkout developer
-git pull origin developer
+git checkout develop
+git pull origin develop
 git branch -d feature/minha-tarefa
 ```
 
@@ -348,17 +348,17 @@ git branch -d feature/minha-tarefa
 
 ### O que FAZER
 
-- Sempre criar branch a partir de `developer`
+- Sempre criar branch a partir de `develop`
 - Sempre seguir o padrao de commits
 - Sempre rodar lint e testes antes do push
-- Sempre abrir PR para `developer` (nunca para `main` diretamente)
-- Sempre manter sua branch atualizada com `developer`
+- Sempre abrir PR para `develop` (nunca para `main` diretamente)
+- Sempre manter sua branch atualizada com `develop`
 - Sempre descrever bem o PR
 
 ### O que NAO fazer
 
 - Push direto em `main`
-- Push direto em `developer`
+- Push direto em `develop`
 - PR de feature diretamente para `main`
 - Merge com CI falhando
 - Merge sem as aprovacoes necessarias

@@ -13,7 +13,7 @@ Plataforma da Comunidade Café Bugado para descobrir e participar dos melhores e
 - **Erros:** Sentry (`@sentry/nextjs`)
 - **Analytics:** Vercel Analytics + Speed Insights + Web Vitals
 - **Testes:** Vitest + Testing Library + MSW + Playwright (E2E) + Storybook
-- **CI/CD:** GitHub Actions (ci, pr-developer, pr-main, release, codeql, pr-labeler)
+- **CI/CD:** GitHub Actions (ci, origem-pr, release, codeql, pr-labeler)
 - **Deploy:** Vercel (produção automática no push em `main`)
 
 Não existe painel administrativo — foi uma decisão de negócio definitiva. Gerenciar eventos/tags/contribuintes/galeria é feito direto no backend dedicado (repositório separado); este app só lê dados públicos via GET.
@@ -21,7 +21,7 @@ Não existe painel administrativo — foi uma decisão de negócio definitiva. G
 ## Rodando localmente
 
 ```bash
-git clone https://github.com/cafebugado/eventos.git
+git clone https://github.com/Comunidade-Cafe-Bugado/eventos.git
 cd eventos
 pnpm install
 cp .env.example .env.local
@@ -56,9 +56,9 @@ Ver [CLAUDE.md](CLAUDE.md) para o guia completo de convenções.
 
 ## Contribuindo
 
-1. Crie uma branch a partir de `developer` (`feature/*`, `fix/*` ou `hotfix/*`)
+1. Crie uma branch a partir de `develop` (`feature/*`, `fix/*` ou `hotfix/*`)
 2. Faça commits seguindo [Conventional Commits](https://www.conventionalcommits.org/)
-3. Abra um Pull Request para `developer` (nunca direto para `main`)
+3. Abra um Pull Request para `develop` (nunca direto para `main`)
 
 Guia completo em [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md).
 
@@ -79,3 +79,7 @@ Deploy automático via Vercel no push em `main` (Root Directory do projeto = rai
 
 - **Dario Reis** — [@darioreisjr](https://github.com/darioreisjr)
 - **Julia Krisnarane** — [@krisnarane](https://github.com/krisnarane)
+
+## Licença
+
+Distribuído sob a licença [MIT](LICENSE).
