@@ -46,10 +46,8 @@ O deploy e automatico via push para `main`. Toda outra branch/PR gera um deploy 
 
 ### Erro de CORS
 
-> A integração com a API dedicada foi removida (troca de backend em andamento, ver [SPRINT.md](../SPRINT.md)) — esta seção volta a se aplicar quando a nova API for plugada.
-
 1. Verificar `connect-src` no CSP declarado em `next.config.mjs` (`headers()`)
-2. Verificar `CORS_ORIGINS` no backend que for plugado — precisa incluir a origem deste app
+2. Verificar se a API permite a origem deste app
 
 ### ISR Write Units altos na Vercel
 

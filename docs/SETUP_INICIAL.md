@@ -10,8 +10,8 @@ Antes de comecar, instale as ferramentas abaixo no seu computador:
 
 | Ferramenta  | Versao Minima | Link para Download                                                           |
 | ----------- | ------------- | ---------------------------------------------------------------------------- |
-| **Node.js** | 20.x          | [https://nodejs.org](https://nodejs.org) (versao LTS)                        |
-| **pnpm**    | 9.x           | [https://pnpm.io/installation](https://pnpm.io/installation)                 |
+| **Node.js** | 22.x          | [https://nodejs.org](https://nodejs.org) (versao LTS)                        |
+| **pnpm**    | 10.x          | [https://pnpm.io/installation](https://pnpm.io/installation)                 |
 | **Git**     | 2.x           | [https://git-scm.com](https://git-scm.com)                                   |
 | **VS Code** | Qualquer      | [https://code.visualstudio.com](https://code.visualstudio.com) (recomendado) |
 
@@ -21,7 +21,7 @@ Abra o terminal e execute cada comando para confirmar:
 
 ```bash
 node --version
-# Esperado: v20.x.x ou superior
+# Esperado: v22.x.x
 
 pnpm --version
 # Esperado: 9.x.x ou superior
@@ -80,10 +80,8 @@ cp .env.example .env.local
 
 ### 3.2 Nao precisa preencher nada pra rodar local
 
-A integração com a API dedicada foi removida (troca de backend em andamento,
-ver [SPRINT.md](../SPRINT.md)) — nenhuma variavel de API e necessaria no
-momento. As paginas de listagem renderizam estado vazio/erro ate a nova API
-ser plugada.
+Sem nenhuma variavel, o projeto usa a API publica de producao, que e somente
+leitura. Preencha `NEXT_PUBLIC_API_BASE_URL` so para apontar para outra API.
 
 > **IMPORTANTE**: NUNCA commite o arquivo `.env.local`! Ele ja esta no `.gitignore`.
 
@@ -179,7 +177,7 @@ eventos/
 ├── src/
 │   ├── app/           # Rotas (App Router)
 │   ├── components/    # Componentes reutilizaveis
-│   ├── services/      # (removido — integracao com API dedicada em troca, ver SPRINT.md)
+│   ├── services/      # Chamadas a API publica
 │   ├── hooks/         # Custom hooks
 │   ├── store/         # Estado global (Zustand)
 │   ├── lib/           # Configuracoes (API, Sentry)
@@ -221,17 +219,17 @@ eventos/
 
 ## Tecnologias Principais
 
-| Tecnologia         | Uso                                                     |
-| ------------------ | ------------------------------------------------------- |
-| Next.js 16         | Framework (App Router, Server Components)               |
-| MUI (Material UI)  | Componentes de UI                                       |
-| Zustand            | Estado global                                           |
-| API dedicada       | Removida (troca de backend em andamento, ver SPRINT.md) |
-| Vitest             | Framework de testes                                     |
-| Playwright         | Testes end-to-end                                       |
-| Storybook          | Catalogo de componentes                                 |
-| ESLint + Prettier  | Qualidade e formatacao de codigo                        |
-| Husky + Commitlint | Git hooks e padrao de commits                           |
+| Tecnologia         | Uso                                       |
+| ------------------ | ----------------------------------------- |
+| Next.js 16         | Framework (App Router, Server Components) |
+| MUI (Material UI)  | Componentes de UI                         |
+| Zustand            | Estado global                             |
+| API dedicada       | Dados de eventos, somente leitura         |
+| Vitest             | Framework de testes                       |
+| Playwright         | Testes end-to-end                         |
+| Storybook          | Catalogo de componentes                   |
+| ESLint + Prettier  | Qualidade e formatacao de codigo          |
+| Husky + Commitlint | Git hooks e padrao de commits             |
 
 ---
 
